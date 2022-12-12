@@ -133,11 +133,8 @@ public class PartnerWallpaperInfo extends DefaultWallpaperInfo {
 
     @Override
     public Asset getThumbAsset(Context context) {
-        if (mThumbAsset == null) {
-            Resources partnerRes = getPartnerResources(context);
-            mThumbAsset = new ResourceAsset(partnerRes, mThumbRes);
-        }
-        return mThumbAsset;
+        // Same asset as full size.
+        return getAsset(context);
     }
 
     @Override
