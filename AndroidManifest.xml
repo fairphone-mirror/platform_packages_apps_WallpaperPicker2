@@ -110,6 +110,7 @@
 
     <activity android:name="com.android.wallpaper.picker.PreviewActivity"
          android:resizeableActivity="false"
+         android:screenOrientation="portrait"
          android:theme="@style/WallpaperTheme.Preview">
     </activity>
 
@@ -134,6 +135,7 @@
 
     <activity android:name="com.android.wallpaper.picker.ViewOnlyPreviewActivity"
          android:resizeableActivity="false"
+         android:screenOrientation="portrait"
          android:theme="@style/WallpaperTheme.Preview">
     </activity>
   </application>
