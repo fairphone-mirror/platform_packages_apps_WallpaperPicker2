@@ -562,7 +562,12 @@ public class ImagePreviewFragment extends PreviewFragment {
 
     @Override
     protected void setCurrentWallpaper(@Destination int destination) {
-        Rect cropRect = calculateCropRect(getContext());
+        Context context = getContext();
+        if (context == null) {
+            Log.e(TAG, "Got null context, skip set current wallpaper");
+            return;
+        }
+        Rect cropRect = calculateCropRect(context);
         float screenScale = WallpaperCropUtils.getScaleOfScreenResolution(
                 mFullResImageView.getScale(), cropRect, mWallpaperScreenSize.x,
                 mWallpaperScreenSize.y);
