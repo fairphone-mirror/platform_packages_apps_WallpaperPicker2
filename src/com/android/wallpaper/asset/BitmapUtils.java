@@ -67,7 +67,9 @@ public class BitmapUtils {
      */
     public static long generateHashCode(Bitmap bitmap) {
         long result = 17;
-
+        if (bitmap == null) {
+            return result;
+        }
         int width = bitmap.getWidth();
         int height = bitmap.getHeight();
 
