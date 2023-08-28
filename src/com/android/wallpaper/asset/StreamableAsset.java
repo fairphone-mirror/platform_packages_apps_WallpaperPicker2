@@ -306,7 +306,9 @@ public abstract class StreamableAsset extends Asset {
      */
     private void closeInputStream(InputStream inputStream, String errorMessage) {
         try {
-            inputStream.close();
+            if (inputStream != null) {
+                inputStream.close();
+            }
         } catch (IOException e) {
             Log.e(TAG, errorMessage);
         }
