@@ -163,6 +163,5 @@ android_app {
     manifest: ":WallpaperPicker2_Manifest",
 
     platform_apis: true,
-    overrides: ["WallpaperPicker"],
     static_libs: ["WallpaperPicker2ApplicationLib"],
 }
