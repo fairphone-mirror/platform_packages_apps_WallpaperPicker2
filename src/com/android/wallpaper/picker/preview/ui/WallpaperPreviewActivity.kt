@@ -57,6 +57,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import android.util.Log
 
 /** This activity holds the flow for the preview screen. */
 @AndroidEntryPoint(BasePreviewActivity::class)
@@ -81,6 +82,7 @@ class WallpaperPreviewActivity :
     private val isNewPickerUi = BaseFlags.get().isNewPickerUi()
     private val isCategoriesRefactorEnabled =
         BaseFlags.get().isWallpaperCategoryRefactoringEnabled()
+    private val TAG = "WallpaperPreviewActivity"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         window.requestFeature(Window.FEATURE_ACTIVITY_TRANSITIONS)
@@ -110,8 +112,18 @@ class WallpaperPreviewActivity :
                                 ?.convertToWallpaperModel()
                     }
                 persistentWallpaperModelRepository.cleanup()
+                if (model == null) {
+                    Log.e(TAG, "Failed to get wallpaper model from Intent or repository")
+                    finish()
+                    return
+                }
                 model
             } else {
+                if(intent.getParcelableExtra(EXTRA_WALLPAPER_INFO, WallpaperInfo::class.java) == null){
+                    Log.e(TAG, "Failed to get wallpaperInfo")
+                    finish()
+                    return
+                }
                 intent
                     .getParcelableExtra(EXTRA_WALLPAPER_INFO, WallpaperInfo::class.java)
                     ?.convertToWallpaperModel()
